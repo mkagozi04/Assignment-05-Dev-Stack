@@ -1,6 +1,5 @@
 import { use } from "react";
 import type { ITechnology } from "../../type";
-// import AiTechnology from "../Technology/AiTechnology";
 import Technology from "../Technology/Technology";
 import Stack from "../Stack/Stack";
 
@@ -10,7 +9,6 @@ interface ITechnologiesProps {
 
 const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
   const technologiesData = use(technologiesPromise);
-  console.log(technologiesData);
   return (
     <div className="inter-font max-w-7xl mx-auto">
       <h2 className="font-extrabold text-4xl mb-2">
@@ -23,22 +21,20 @@ const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
         Pick one technology per category to build your ideal stack.
       </p>
 
-      <div className="mt-10 grid grid-cols-12">
-        <div className="col-span-9 grid grid-cols-3 gap-3.5">
-            {technologiesData.map((technology) => (
-          <Technology key={technology.id} technology={technology}></Technology>
-        ))}
+      <div className="mt-10 grid lg:grid-cols-12 grid-cols-1">
+        <div className="lg:col-span-9 lg:grid lg:grid-cols-3 gap-3.5">
+          {technologiesData.map((technology) => (
+            <Technology
+              key={technology.id}
+              technology={technology}
+            ></Technology>
+          ))}
         </div>
-        <div className="col-span-3 ml-7">
-            <Stack></Stack>
+
+        <div className="lg:col-span-3 lg:ml-7 mt-7 lg:mt-0">
+          <Stack></Stack>
         </div>
       </div>
-
-      {/* <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-        {technologiesData.map((technology) => (
-        <AiTechnology key={technology.id} technology={technology}></AiTechnology>
-        ))}
-      </div> */}
     </div>
   );
 };

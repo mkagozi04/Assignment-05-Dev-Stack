@@ -6,11 +6,12 @@ export interface ITechnologyProps {
 }
 
 export default function Technology({ technology }: ITechnologyProps) {
+//   const handleAddToStack = () => {
+//     console.log("clicked");
+//   };
   return (
     <div className="card bg-base-100 border border-gray-100 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-
       <div className="card-body p-4 sm:p-5 gap-3">
-
         {/* Icon and Badge */}
         <div className="flex items-center justify-between">
           <div className="w-10 h-10 rounded-xl bg-base-200/60 flex items-center justify-center p-2">
@@ -21,7 +22,9 @@ export default function Technology({ technology }: ITechnologyProps) {
             />
           </div>
 
-          <span className={`badge badge-sm badge-soft font-medium ${technology.badge === "Popular" || technology.badge === "Containers" || technology.badge === "Secure"? "badge-info" : technology.badge === "Versatile" || technology.badge === "Flexible" ? "badge-success" : technology.badge === "Fast" || technology.badge === "Design" ? "badge-secondary" : technology.badge === "Essential" || technology.badge === "Easy to Learn" ? "badge-accent" : technology.badge === "Top SQL"? "badge-primary" : ""}`}>
+          <span
+            className={`badge badge-sm badge-soft font-medium ${technology.badge === "Popular" || technology.badge === "Containers" || technology.badge === "Secure" ? "badge-info" : technology.badge === "Versatile" || technology.badge === "Flexible" ? "badge-success" : technology.badge === "Fast" || technology.badge === "Design" ? "badge-secondary" : technology.badge === "Essential" || technology.badge === "Easy to Learn" ? "badge-accent" : technology.badge === "Top SQL" ? "badge-primary" : ""}`}
+          >
             {technology.badge}
           </span>
         </div>
@@ -38,7 +41,6 @@ export default function Technology({ technology }: ITechnologyProps) {
 
         {/* Technology Information */}
         <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
-
           <span className="badge badge-ghost badge-sm text-gray-600">
             {technology.category}
           </span>
@@ -51,14 +53,15 @@ export default function Technology({ technology }: ITechnologyProps) {
             <FaStar className="text-amber-400" />
             {technology.rating}
           </span>
-
         </div>
 
         {/* Add to Stack Button */}
-        <button className="btn btn-sm w-full rounded-lg bg-gray-900 hover:bg-pink-600 text-white border-none font-medium normal-case mt-1 transition-colors duration-300">
+        <button
+        //   onClick={handleAddToStack}
+          className="btn btn-sm w-full rounded-lg bg-gray-900 hover:bg-pink-600 text-white border-none font-medium normal-case mt-1 transition-colors duration-300"
+        >
           Add to Stack
         </button>
-
       </div>
     </div>
   );
