@@ -2,7 +2,7 @@ import { GiHamburgerMenu } from "react-icons/gi";
 import navLogo from "../../assets/logo-text.png";
 const Navbar = () => {
   return (
-    <nav className="border-2 border-b-gray-300">
+    <nav className="border-2 border-b-gray-300 inter-font">
       <div className="max-w-7xl mx-auto lg:py-5 py-3 px-3 flex justify-between items-center">
         <div className="order-2 lg:order-1">
           <img src={navLogo} alt="DevStack" />
