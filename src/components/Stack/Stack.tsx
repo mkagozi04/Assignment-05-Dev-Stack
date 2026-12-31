@@ -1,13 +1,27 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { ITechnology } from "../../type";
 import SelectedCard from "../SelectedCard/SelectedCard";
+import { Bounce, toast } from "react-toastify";
 
 interface IStackProps {
   stackCart: ITechnology[];
   setStackCart: Dispatch<SetStateAction<ITechnology[]>>;
 }
 const Stack = ({ stackCart, setStackCart }: IStackProps) => {
-  console.log(stackCart);
+  const handleRemoveAll = () => {
+    setStackCart([]);
+    toast.error("All Items are Removed from cart", {
+      position: "top-center",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "light",
+      transition: Bounce,
+    });
+  };
   return (
     <div className="card bg-base-100 shadow-sm hover:shadow-md transition-shadow duration-300">
       <div className="card-body">
@@ -26,10 +40,17 @@ const Stack = ({ stackCart, setStackCart }: IStackProps) => {
               <SelectedCard
                 selectedStack={selectedStack}
                 key={selectedStack.id}
+                stackCart={stackCart}
+                setStackCart={setStackCart}
               ></SelectedCard>
             ))}
             <div>
-              <button className="btn btn-outline btn-error w-full hover:text-white">Remove All</button>
+              <button
+                onClick={handleRemoveAll}
+                className="btn btn-outline btn-error w-full hover:text-white"
+              >
+                Remove All
+              </button>
             </div>
           </div>
         ) : (

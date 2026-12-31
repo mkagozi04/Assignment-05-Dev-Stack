@@ -10,6 +10,7 @@ interface ITechnologiesProps {
 const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
   const technologiesData = use(technologiesPromise);
   const [stackCart, setStackCart] = useState<ITechnology[]>([]);
+
   return (
     <div className="inter-font max-w-7xl mx-auto">
       <h2 className="font-extrabold text-4xl mb-2">

@@ -1,6 +1,7 @@
 import { FaCheckCircle, FaStar } from "react-icons/fa";
 import type { ITechnology } from "../../type";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { type Dispatch, type SetStateAction } from "react";
+import { Bounce, toast } from "react-toastify";
 
 export interface ITechnologyProps {
   technology: ITechnology;
@@ -13,11 +14,23 @@ export default function Technology({
   stackCart,
   setStackCart,
 }: ITechnologyProps) {
-  const [isSelected, setIsSelected] = useState(false);
+  const isSelected = stackCart.some((item) => item.id === technology.id);
+
   const handleAddToStack = (technology: ITechnology) => {
     setStackCart([...stackCart, technology]);
-    setIsSelected(true);
+    toast.success(`${technology.name} is successfully Added`, {
+      position: "top-center",
+      autoClose: 5000,
+      hideProgressBar: false,
+      closeOnClick: false,
+      pauseOnHover: true,
+      draggable: true,
+      progress: undefined,
+      theme: "light",
+      transition: Bounce,
+    });
   };
+
   return (
     <div
       className={`card bg-base-100 border border-gray-100 ${isSelected ? "border border-pink-300" : ""} rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300`}
