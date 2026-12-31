@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar/Navbar";
 import Technologies from "./components/Technologies/Technologies";
 import type { ITechnology } from "./type";
 import { Bounce, ToastContainer } from "react-toastify";
+import Footer from "./components/Footer/Footer";
 
 const technologiesPromise = async (): Promise<ITechnology[]> => {
   const res = await fetch("/technologiesData.json");
@@ -21,6 +22,7 @@ function App() {
           technologiesPromise={technologiesPromise()}
         ></Technologies>
       </Suspense>
+      <Footer></Footer>
       <ToastContainer
         position="top-center"
         autoClose={5000}

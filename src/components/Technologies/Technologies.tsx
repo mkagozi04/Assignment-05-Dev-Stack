@@ -12,7 +12,8 @@ const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
   const [stackCart, setStackCart] = useState<ITechnology[]>([]);
 
   return (
-    <div className="inter-font max-w-7xl mx-auto">
+    <div className="border-b-2 border-b-gray-200">
+        <div className="inter-font max-w-7xl mx-auto pb-20">
       <h2 className="font-extrabold text-4xl mb-2">
         Explore the{" "}
         <span className="bg-linear-to-r from-[#EC4899] to-[#8B5CF6] bg-clip-text text-transparent">
@@ -39,6 +40,7 @@ const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
           <Stack stackCart={stackCart} setStackCart={setStackCart}></Stack>
         </div>
       </div>
+    </div>
     </div>
   );
 };
