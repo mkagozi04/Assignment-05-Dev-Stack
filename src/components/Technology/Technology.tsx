@@ -1,16 +1,27 @@
-import { FaStar } from "react-icons/fa";
+import { FaCheckCircle, FaStar } from "react-icons/fa";
 import type { ITechnology } from "../../type";
+import { useState, type Dispatch, type SetStateAction } from "react";
 
 export interface ITechnologyProps {
   technology: ITechnology;
+  stackCart: ITechnology[];
+  setStackCart: Dispatch<SetStateAction<ITechnology[]>>;
 }
 
-export default function Technology({ technology }: ITechnologyProps) {
-//   const handleAddToStack = () => {
-//     console.log("clicked");
-//   };
+export default function Technology({
+  technology,
+  stackCart,
+  setStackCart,
+}: ITechnologyProps) {
+  const [isSelected, setIsSelected] = useState(false);
+  const handleAddToStack = (technology: ITechnology) => {
+    setStackCart([...stackCart, technology]);
+    setIsSelected(true);
+  };
   return (
-    <div className="card bg-base-100 border border-gray-100 rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+    <div
+      className={`card bg-base-100 border border-gray-100 ${isSelected ? "border border-pink-300" : ""} rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300`}
+    >
       <div className="card-body p-4 sm:p-5 gap-3">
         {/* Icon and Badge */}
         <div className="flex items-center justify-between">
@@ -57,10 +68,17 @@ export default function Technology({ technology }: ITechnologyProps) {
 
         {/* Add to Stack Button */}
         <button
-        //   onClick={handleAddToStack}
-          className="btn btn-sm w-full rounded-lg bg-gray-900 hover:bg-pink-600 text-white border-none font-medium normal-case mt-1 transition-colors duration-300"
+          onClick={() => handleAddToStack(technology)}
+          disabled={isSelected}
+          className={`btn btn-sm w-full rounded-lg bg-gray-900 ${isSelected ? "bg-pink-600" : "hover:bg-pink-600"} text-white border-none font-medium normal-case mt-1 transition-colors duration-300`}
         >
-          Add to Stack
+          {isSelected ? (
+            <span className="flex items-center gap-1.5 font-bold">
+              <FaCheckCircle className="text-lg" /> Added to Stack
+            </span>
+          ) : (
+            <span className="">"Add to Stack"</span>
+          )}
         </button>
       </div>
     </div>

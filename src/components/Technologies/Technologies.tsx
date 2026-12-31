@@ -1,4 +1,4 @@
-import { use } from "react";
+import { use, useState } from "react";
 import type { ITechnology } from "../../type";
 import Technology from "../Technology/Technology";
 import Stack from "../Stack/Stack";
@@ -9,6 +9,7 @@ interface ITechnologiesProps {
 
 const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
   const technologiesData = use(technologiesPromise);
+  const [stackCart, setStackCart] = useState<ITechnology[]>([]);
   return (
     <div className="inter-font max-w-7xl mx-auto">
       <h2 className="font-extrabold text-4xl mb-2">
@@ -27,12 +28,14 @@ const Technologies = ({ technologiesPromise }: ITechnologiesProps) => {
             <Technology
               key={technology.id}
               technology={technology}
+              stackCart={stackCart}
+              setStackCart={setStackCart}
             ></Technology>
           ))}
         </div>
 
-        <div className="lg:col-span-3 lg:ml-7 mt-7 lg:mt-0">
-          <Stack></Stack>
+        <div className="lg:col-span-3 lg:ml-4 mt-7 lg:mt-0">
+          <Stack stackCart={stackCart} setStackCart={setStackCart}></Stack>
         </div>
       </div>
     </div>
